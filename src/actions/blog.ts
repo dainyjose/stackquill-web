@@ -142,6 +142,11 @@ export async function togglePublished(slug: string) {
 }
 
 export async function incrementBlogViews(slug: string) {
+  // Skip view tracking in local development
+  if (process.env.NODE_ENV === "development") {
+    return null;
+  }
+
   const headersList = await headers();
   const userAgent = headersList.get("user-agent") || "";
 

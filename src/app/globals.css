@@ -5,44 +5,44 @@
 :root {
   color-scheme: light;
 
-  --background: #f7f7f5;
-  --foreground: #20211f;
+  --background: #f3f1eb;
+  --foreground: #282720;
 
-  --card: #ffffff;
-  --card-foreground: #20211f;
+  --card: #faf9f6;
+  --card-foreground: #282720;
 
-  --muted: #eeefeb;
-  --muted-foreground: #73766f;
+  --muted: #eae8e1;
+  --muted-foreground: #77766f;
 
-  --border: #e4e5df;
-  --input: #e4e5df;
+  --border: #e2e0d8;
+  --input: #e2e0d8;
 
   --primary: #6558d3;
   --primary-foreground: #ffffff;
 
   --ring: #8176e2;
 
-  --accent: #eeecff;
+  --accent: #eae7f7;
   --accent-foreground: #5145b8;
 }
 
 .dark {
   color-scheme: dark;
 
-  --background: #151614;
-  --foreground: #f0f0eb;
+  --background: #171525;
+  --foreground: #f0eeff;
 
-  --card: #1d1f1c;
-  --card-foreground: #f0f0eb;
+  --card: #211f32;
+  --card-foreground: #f0eeff;
 
-  --muted: #272925;
-  --muted-foreground: #a2a59b;
+  --muted: #2b293d;
+  --muted-foreground: #aaa5c5;
 
-  --border: #343730;
-  --input: #343730;
+  --border: #38354d;
+  --input: #38354d;
 
   --primary: #a49afc;
-  --primary-foreground: #171522;
+  --primary-foreground: #171525;
 
   --ring: #a49afc;
 
