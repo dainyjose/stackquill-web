@@ -7,39 +7,26 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum BlogStatus {
-  DRAFT
-  PUBLISHED
-  ARCHIVED
-}
-
 model Blog {
-  id          String @id @default(cuid())
-  title       String
-  slug        String @unique
-  description String
-  content     String
-
-  keywords String?
-
-  seoTitle       String?
-  seoDescription String?
-
-  coverImage String?
-  ogImage    String?
-
-  featured    Boolean    @default(false)
-  status      BlogStatus @default(DRAFT)
-  publishedAt DateTime?
+  id                  String     @id @default(cuid())
+  title               String
+  slug                String     @unique
+  description         String
+  content             String
+  keywords            String?
+  seoTitle            String?
+  seoDescription      String?
+  coverImage          String?
+  ogImage             String?
+  featured            Boolean    @default(false)
+  status              BlogStatus @default(DRAFT)
+  publishedAt         DateTime?
+  views               Int        @default(0)
+  categoryId          String
+  createdAt           DateTime   @default(now())
+  updatedAt           DateTime   @updatedAt
   originalPublishedAt DateTime?
-
-  views Int @default(0)
-
-  categoryId String
-  category   Category @relation(fields: [categoryId], references: [id])
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  category            Category   @relation(fields: [categoryId], references: [id])
 
   @@index([status])
   @@index([categoryId])
@@ -47,77 +34,70 @@ model Blog {
 }
 
 model Category {
-  id    String @id @default(cuid())
-  name  String @unique
-  slug  String @unique
-  blogs Blog[]
-
+  id        String   @id @default(cuid())
+  name      String   @unique
+  slug      String   @unique
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  blogs     Blog[]
 }
 
 model Setting {
-  id String @id @default("global")
-
-  siteName        String
-  siteTagline     String?
-  siteDescription String?
-  siteUrl         String?
-
-  heroBadge       String?
-  heroTitle       String?
-  heroDescription String?
-  heroTopics      String?
-
-  aboutTitle   String?
-  aboutContent String?
-
-  logoLight String?
-  logoDark  String?
-  favicon   String?
-
-  email       String?
-  githubUrl   String?
-  linkedinUrl String?
-  twitterUrl  String?
-  devtoUrl    String?
-  mediumUrl   String?
-  hashnodeUrl String?
-
+  id                     String   @id @default("global")
+  siteName               String
+  siteTagline            String?
+  siteDescription        String?
+  siteUrl                String?
+  heroBadge              String?
+  heroTitle              String?
+  heroDescription        String?
+  heroTopics             String?
+  aboutTitle             String?
+  aboutContent           String?
+  logoLight              String?
+  logoDark               String?
+  favicon                String?
+  email                  String?
+  githubUrl              String?
+  linkedinUrl            String?
+  twitterUrl             String?
+  devtoUrl               String?
+  mediumUrl              String?
+  hashnodeUrl            String?
   metaTitle              String?
   metaDescription        String?
   metaKeywords           String?
   googleAnalyticsId      String?
   googleSiteVerification String?
-
-  copyright String?
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  copyright              String?
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
 }
 
 model Contact {
-  id      String  @id @default(cuid())
-  name    String
-  email   String
-  subject String?
-  message String
-
-  isRead Boolean @default(false)
-
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String?
+  message   String
+  isRead    Boolean  @default(false)
   createdAt DateTime @default(now())
 
   @@index([createdAt])
 }
 
 model User {
-  id           String @id @default(cuid())
-  username     String @unique
+  id           String    @id @default(cuid())
+  username     String    @unique
   passwordHash String
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
 
-  isActive    Boolean   @default(true)
-  lastLoginAt DateTime?
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+enum BlogStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
 }
