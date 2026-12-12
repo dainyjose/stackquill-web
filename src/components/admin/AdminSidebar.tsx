@@ -83,7 +83,7 @@ export default function AdminSidebar({
         `}
       >
         {/* Header */}
-        <div className="flex h-16 shrink-0 items-center justify-between border-b border-border px-4">
+        <div className="flex h-[76px] shrink-0 items-center justify-between border-b border-border px-4">
           {!isCollapsed && (
             <Link href="/admin" className="text-xl font-bold">
               StackQuill

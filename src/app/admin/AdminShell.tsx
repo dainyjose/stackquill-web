@@ -19,7 +19,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
 
       <main className="min-w-0 flex-1">
         {/* Mobile Header */}
-        <header className="flex h-16 items-center gap-3 border-b border-border px-4 lg:hidden">
+        <header className="flex h-[76px] items-center gap-3 border-b border-border px-4 lg:hidden">
           <button
             onClick={() => setIsMobileOpen(true)}
             className="rounded-md p-2 hover:bg-muted"
