@@ -2,6 +2,7 @@
 
 import { createBlog, updateBlog } from "@/actions/blog";
 import MDEditor from "@uiw/react-md-editor";
+import { Edit, Eye } from "lucide-react";
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -48,6 +49,9 @@ export default function BlogForm({ categories, initialData }: BlogFormProps) {
   const [originalPublishedAt, setOriginalPublishedAt] = useState(
     initialData?.originalPublishedAt ?? ""
   );
+  const [isPreview, setIsPreview] = useState(false);
+
+  const selectedCategory = categories.find(category => category.id === categoryId);
   const [uploading, setUploading] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const router = useRouter();
@@ -196,22 +200,33 @@ export default function BlogForm({ categories, initialData }: BlogFormProps) {
 
     if (!file) return;
 
-    setUploading(true);
+    try {
+      setUploading(true);
 
-    const formData = new FormData();
+      const formData = new FormData();
+      formData.append("file", file);
 
-    formData.append("file", file);
+      const response = await fetch("/api/upload", {
+        method: "POST",
+        body: formData,
+      });
 
-    const response = await fetch("/api/upload", {
-      method: "POST",
-      body: formData,
-    });
+      if (!response.ok) {
+        throw new Error("Image upload failed");
+      }
 
-    const data = await response.json();
-
-    setCoverImage(data.url);
-
-    setUploading(false);
+      const data = await response.json();
+      setCoverImage(data.url);
+    } catch (error) {
+      console.error("Image upload error:", error);
+      setErrors(prev => ({
+        ...prev,
+        coverImage: "Failed to upload image. Please try again.",
+      }));
+    } finally {
+      setUploading(false);
+      e.target.value = "";
+    }
   };
 
   return (
@@ -296,17 +311,80 @@ export default function BlogForm({ categories, initialData }: BlogFormProps) {
         )}
       </div>
 
-      {/* Markdown Editor */}
-      <div className="rounded-xl border p-6">
-        <h2 className="mb-6 text-xl font-semibold">Content</h2>
+      {/* Blog Content / Preview */}
+      <div className="rounded-xl border border-border p-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-4">
+          <h2 className="text-lg font-semibold text-foreground">Content</h2>
 
-        <MDEditor
-          value={content}
-          onChange={value => setContent(value || "")}
-          preview="edit"
-          height={700}
-        />
-        {errors.content && <p className="mt-1 text-sm text-red-500">{errors.content}</p>}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setIsPreview(false)}
+              className={`flex items-center gap-2 rounded-lg border px-2 py-1 text-sm font-medium transition-colors ${
+                !isPreview
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border text-muted-foreground hover:bg-muted"
+              }`}
+            >
+              <Edit size={16} aria-label="Edit blog content" />
+              Edit
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsPreview(true)}
+              className={`flex items-center gap-2 rounded-lg border px-2 py-1 text-sm font-medium transition-colors ${
+                isPreview
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border text-muted-foreground hover:bg-muted"
+              }`}
+            >
+              <Eye size={16} />
+              Preview
+            </button>
+          </div>
+        </div>
+
+        {!isPreview ? (
+          <>
+            <MDEditor
+              value={content}
+              onChange={value => setContent(value || "")}
+              preview="edit"
+              height={700}
+            />
+
+            {errors.content && <p className="mt-1 text-sm text-red-500">{errors.content}</p>}
+          </>
+        ) : (
+          <article className="mx-auto max-w-4xl">
+            {coverImage && (
+              <div className="relative mb-8 aspect-video overflow-hidden rounded-xl">
+                <Image src={coverImage} alt={title || "Blog cover"} fill className="object-cover" />
+              </div>
+            )}
+
+            {selectedCategory && (
+              <p className="mb-4 text-sm font-semibold text-primary">{selectedCategory.name}</p>
+            )}
+
+            <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+              {title || "Blog title"}
+            </h1>
+
+            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+              {description || "Blog description"}
+            </p>
+
+            <div className="my-8 border-t border-border" />
+
+            <div className="prose prose-lg max-w-none dark:prose-invert prose-headings:text-foreground prose-p:text-foreground prose-li:text-foreground prose-blockquote:text-muted-foreground prose-a:text-primary prose-strong:text-foreground prose-code:text-primary prose-pre:bg-muted prose-pre:text-foreground">
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                {content || "Your blog content will appear here."}
+              </ReactMarkdown>
+            </div>
+          </article>
+        )}
       </div>
       <div className="rounded-xl border p-6">
         <h2 className="mb-6 text-xl font-semibold">SEO Settings</h2>
