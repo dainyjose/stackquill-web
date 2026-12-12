@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Pencil, Trash2, Eye } from "lucide-react";
 import { getAllPosts } from "@/lib/blog";
 import DeleteBlogButton from "@/components/admin/DeleteBlogButton";
 import PublishToggleButton from "@/components/admin/PublishToggleButton";
@@ -34,7 +35,7 @@ export default async function BlogsPage() {
       {/* Blog list */}
       <div className="overflow-hidden rounded-xl border bg-card">
         {/* Table header */}
-        <div className="hidden grid-cols-[minmax(0,1fr)_140px_140px_220px] items-center gap-4 border-b bg-muted/40 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground lg:grid">
+        <div className="hidden grid-cols-[minmax(0,1fr)_110px_110px_130px] items-center gap-3 border-b bg-muted/40 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground lg:grid">
           <span>Article</span>
           <span>Category</span>
           <span>Status</span>
@@ -62,15 +63,14 @@ export default async function BlogsPage() {
             return (
               <div
                 key={post.slug}
-                className="grid grid-cols-1 gap-4 border-b p-4 transition-colors last:border-b-0 hover:bg-muted/20 sm:p-5 lg:grid-cols-[minmax(0,1fr)_140px_140px_220px] lg:items-center lg:gap-4 lg:px-6"
+                className="grid grid-cols-1 gap-4 border-b p-4 transition-colors last:border-b-0 hover:bg-muted/20 sm:p-5 lg:grid-cols-[minmax(0,1fr)_110px_110px_130px] lg:items-center lg:gap-3 lg:px-6"
               >
                 {/* Article */}
                 <div className="min-w-0">
-                  <Link
-                    href={`/admin/blogs/${post.slug}`}
-                    className="break-words font-semibold leading-6 hover:underline"
-                  >
-                    {post.title}
+                  <Link href={`/admin/blogs/${post.slug}`} className="group">
+                    <h2 className="break-words text-lg font-semibold leading-6 text-foreground group-hover:underline">
+                      {post.title}
+                    </h2>
                   </Link>
 
                   <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">
@@ -79,15 +79,15 @@ export default async function BlogsPage() {
                   <p className="mt-2 text-xs text-muted-foreground">
                     Published date: {formatDate(post.originalPublishedAt ?? post.createdAt)}
                   </p>
-                  <p className="mt-2 text-xs text-muted-foreground lg:hidden">
-                    Category: {post.category?.name ?? "Uncategorized"}
+                  <p className="mt-2 text-xs font-medium text-muted-foreground lg:hidden">
+                    #{post.category?.name ?? "Uncategorized"}
                   </p>
                 </div>
 
                 {/* Category */}
                 <div className="hidden lg:block">
-                  <span className="inline-flex max-w-full truncate rounded-md border bg-muted/40 px-2.5 py-1 text-xs font-medium">
-                    {post.category?.name ?? "Uncategorized"}
+                  <span className="truncate text-sm font-medium text-muted-foreground">
+                    #{post.category?.name ?? "Uncategorized"}
                   </span>
                 </div>
 
@@ -96,7 +96,7 @@ export default async function BlogsPage() {
                   <span className="mb-1 block text-xs text-muted-foreground lg:hidden">Status</span>
 
                   <span
-                    className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold ${
+                    className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-semibold ${
                       isPublished
                         ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
                         : isArchived
@@ -121,9 +121,11 @@ export default async function BlogsPage() {
                 <div className="flex flex-wrap items-center gap-2 border-t pt-3 sm:flex-nowrap lg:justify-end lg:border-0 lg:pt-0">
                   <Link
                     href={`/admin/blogs/${post.slug}`}
-                    className="inline-flex h-9 items-center justify-center rounded-lg border px-3 text-sm font-medium transition-colors hover:bg-muted"
+                    title="Edit blog"
+                    aria-label="Edit blog"
+                    className="inline-flex size-9 items-center justify-center rounded-lg border border-border transition-colors hover:bg-muted"
                   >
-                    Edit
+                    <Pencil size={16} />
                   </Link>
 
                   <PublishToggleButton slug={post.slug} status={post.status} />

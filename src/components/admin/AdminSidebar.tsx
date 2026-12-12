@@ -78,7 +78,7 @@ export default function AdminSidebar({
           border-r border-border bg-card
           transition-all duration-300
           lg:sticky lg:top-0 lg:h-screen lg:translate-x-0
-          ${isCollapsed ? "lg:w-[72px]" : "lg:w-64"}
+          ${isCollapsed ? "lg:w-[60px]" : "lg:w-56"}
           ${isMobileOpen ? "w-64 translate-x-0" : "-translate-x-full lg:translate-x-0"}
         `}
       >
