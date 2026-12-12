@@ -116,24 +116,21 @@ export async function getFeaturedPosts() {
 }
 
 export async function getLatestPosts() {
-  return prisma.blog.findMany({
+  const posts = await prisma.blog.findMany({
     where: {
       status: "PUBLISHED",
     },
     include: {
       category: true,
     },
-    take: 3,
-    orderBy: [
-      {
-        originalPublishedAt: {
-          sort: "desc",
-          nulls: "last",
-        },
-      },
-      {
-        createdAt: "desc",
-      },
-    ],
   });
+
+  return posts
+    .sort((a, b) => {
+      const dateA = a.originalPublishedAt ?? a.createdAt;
+      const dateB = b.originalPublishedAt ?? b.createdAt;
+
+      return dateB.getTime() - dateA.getTime();
+    })
+    .slice(0, 3);
 }
